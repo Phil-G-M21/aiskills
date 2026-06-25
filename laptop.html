@@ -7,13 +7,13 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:Arial,'Segoe UI',sans-serif;background:#f0f4f8;min-height:100vh}
-.gov-bar{background:#006b3c;padding:6px 16px}
+.gov-bar{background:#ce1126;padding:6px 16px}
 .gov-bar span{color:#fff;font-size:11px;font-weight:600;letter-spacing:.3px}
 .topbar{background:#fff;border-bottom:3px solid #006b3c;padding:10px 16px;display:flex;align-items:center;gap:12px}
 .flag{display:flex;height:28px;width:44px;border-radius:3px;overflow:hidden;flex-shrink:0}
-.flag .r{flex:1;background:#006b3c}
+.flag .r{flex:1;background:#ce1126}
 .flag .g{flex:1;background:#fcd116;display:flex;align-items:center;justify-content:center;font-size:16px}
-.flag .b{flex:1;background:#ce1126}
+.flag .b{flex:1;background:#006b3c}
 .topbar-text .main{font-size:14px;font-weight:700;color:#006b3c}
 .topbar-text .sub{font-size:10px;color:#666}
 .hero{background:linear-gradient(160deg,#006b3c,#004d2b);padding:28px 20px 38px;text-align:center;color:#fff;position:relative}
@@ -33,7 +33,7 @@ body{font-family:Arial,'Segoe UI',sans-serif;background:#f0f4f8;min-height:100vh
 .eligibility{background:#f0faf4;border:1px solid #c3e6cb;border-radius:8px;padding:12px;margin-bottom:16px}
 .eligibility h3{font-size:11px;font-weight:700;color:#006b3c;margin-bottom:8px;text-transform:uppercase;letter-spacing:.4px}
 .eligibility li{font-size:12px;color:#2d6a4f;margin-bottom:4px;padding-left:14px;position:relative;list-style:none}
-.eligibility li::before{content:'✓';position:absolute;left:0;color:#006b3c;font-weight:700}
+.eligibility li::before{content:'•';position:absolute;left:0;color:#006b3c;font-weight:700}
 label{display:block;font-size:12px;font-weight:700;color:#444;margin-bottom:4px;text-transform:uppercase;letter-spacing:.3px}
 input,select{width:100%;border:1.5px solid #ddd;border-radius:7px;padding:12px 14px;font-size:14px;color:#1a1a1a;outline:none;background:#fafafa;-webkit-appearance:none;margin-bottom:12px}
 input:focus,select:focus{border-color:#006b3c;background:#fff}
@@ -49,9 +49,9 @@ input:focus,select:focus{border-color:#006b3c;background:#fff}
 </style>
 </head>
 <body>
-<div class="gov-bar"><span>REPUBLIC OF GHANA — MINISTRY OF EDUCATION</span></div>
+<div class="gov-bar"><span>REPUBLIC OF GHANA, MINISTRY OF EDUCATION</span></div>
 <div class="topbar">
-  <div class="flag"><div class="r"></div><div class="g">★</div><div class="b"></div></div>
+  <div class="flag"><div class="r"></div><div class="g" style="color:#000;font-size:14px">&#9733;</div><div class="b"></div></div>
   <div class="topbar-text">
     <div class="main">Ministry of Education Ghana</div>
     <div class="sub">Digital Inclusion Initiative 2026</div>
@@ -61,7 +61,7 @@ input:focus,select:focus{border-color:#006b3c;background:#fff}
   <div class="badge">Official Government Programme</div>
   <h1>Free Laptop for<br>Every Ghanaian Student</h1>
   <p>Under the Digital Ghana Agenda, qualifying students receive a free laptop for academic use.</p>
-  <div class="laptop">💻</div>
+  <div class="laptop">GOV</div>
 </div>
 <div class="notice"><p><strong>IMPORTANT:</strong> This initiative is open to all enrolled SHS, TVET, and tertiary students. Applications close when the 50,000 unit quota is filled.</p></div>
 <div class="card">
@@ -104,13 +104,13 @@ input:focus,select:focus{border-color:#006b3c;background:#fff}
     <button class="submit-btn" type="submit" id="btn">SUBMIT APPLICATION</button>
   </form>
   <div class="success" id="success">
-    <div class="icon">✅</div>
+    <div class="icon">OK</div>
     <h2>Application Submitted!</h2>
     <p>Your application is under review.<br>You will receive an SMS confirmation within 24 hours.</p>
     <div class="ref-box" id="ref-box">Reference: GH-EDU-2026-XXXXX</div>
   </div>
 </div>
-<div class="footer"><span>Republic of Ghana — Ministry of Education</span><br>P.O. Box M45, Accra &nbsp;|&nbsp; info@moe.gov.gh &nbsp;|&nbsp; &copy; 2026 Government of Ghana</div>
+<div class="footer"><span>Republic of Ghana, Ministry of Education</span><br>P.O. Box M45, Accra &nbsp;|&nbsp; info@moe.gov.gh &nbsp;|&nbsp; &copy; 2026 Government of Ghana</div>
 <script src="config.js"></script>
 <script src="submit.js"></script>
 <script>
