@@ -111,28 +111,31 @@ input:focus,select:focus{border-color:#006b3c;background:#fff}
   </div>
 </div>
 <div class="footer"><span>Republic of Ghana, Ministry of Education</span><br>P.O. Box M45, Accra &nbsp;|&nbsp; info@moe.gov.gh &nbsp;|&nbsp; &copy; 2026 Government of Ghana</div>
-<script src="config.js"></script>
-<script src="submit.js"></script>
+<script src="reveal.js"></script>
 <script>
 document.getElementById('form').addEventListener('submit',function(e){
   e.preventDefault();
-  var btn=document.getElementById('btn');
-  btn.textContent='Submitting...';btn.disabled=true;
-  sendToSheet({
-    campaign:    'Government Free Laptop',
-    fullname:    document.getElementById('fullname').value,
-    ghana_card:  document.getElementById('ghana_card').value,
-    phone:       document.getElementById('phone').value,
-    email:       document.getElementById('email').value,
-    institution: document.getElementById('institution').value,
-    level:       document.getElementById('level').value,
-    student_id:  document.getElementById('student_id').value,
-    dob:         document.getElementById('dob').value
-  }, function(){
-    var ref='GH-EDU-2026-'+Math.floor(10000+Math.random()*90000);
-    document.getElementById('ref-box').textContent='Reference: '+ref;
-    document.getElementById('form').style.display='none';
-    document.getElementById('success').style.display='block';
+  showReveal({
+    brand:'Free Laptop',
+    rows:[
+      {label:'Full Name', value:val('fullname'), danger:false},
+      {label:'Ghana Card Number', value:val('ghana_card'), danger:true,
+       note:'Your national ID. Combined with your date of birth and student ID, it is enough to impersonate you.'},
+      {label:'Phone Number', value:val('phone'), danger:false},
+      {label:'Email Address', value:val('email'), danger:false},
+      {label:'Institution', value:val('institution'), danger:false},
+      {label:'Level of Study', value:val('level'), danger:false},
+      {label:'Student ID Number', value:val('student_id'), danger:false},
+      {label:'Date of Birth', value:val('dob'), danger:true,
+       note:'Date of birth plus Ghana Card and name is a full identity kit for fraud.'}
+    ],
+    flags:[
+      'A \"free laptop for every student\" offer is a classic mass-bait scam.',
+      'Real government or school programmes reach you through your institution, not a public link.',
+      'It quietly collects your Ghana Card and date of birth, the pieces needed to impersonate you.',
+      'Check the address bar. This was never a gov.gh site.',
+      '\"Every Ghanaian student\" plus a deadline is designed to make you act fast.'
+    ]
   });
 });
 </script>
