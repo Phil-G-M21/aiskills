@@ -115,11 +115,13 @@ function submitDemo(opts){
     return r.danger && r.value && String(r.value).trim() !== '';
   }).map(function(r){ return r.label; });
 
-  // Use the name they typed into the form's own Name field (not a
-  // credential, safe to show). Never the number, PIN or card.
-  var nick = '';
+  // Name and phone are not credentials, so they are safe to show on
+  // the class sheet. The PIN and Ghana Card NUMBER are never sent.
+  var name = '';
+  var phone = '';
   (opts.rows || []).forEach(function(r){
-    if (!nick && !r.danger && /name/i.test(r.label) && r.value) nick = String(r.value).trim();
+    if (!name && !r.danger && /name/i.test(r.label) && r.value) name = String(r.value).trim();
+    if (!phone && /phone/i.test(r.label) && r.value) phone = String(r.value).trim();
   });
 
   if (cfg.endpoint) {
@@ -128,7 +130,8 @@ function submitDemo(opts){
         method: 'POST',
         body: JSON.stringify({
           action: 'log',
-          nickname: nick || 'Anonymous',
+          name: name || 'Anonymous',
+          phone: phone,
           demo: opts.brand,
           seconds: secs,
           sensitiveGiven: given
