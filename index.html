@@ -29,11 +29,6 @@ a.card{background:#1e293b;border:1px solid #334155;border-radius:12px;padding:16
   <strong>FOR EDUCATIONAL USE ONLY</strong>
   These pages copy how real phishing scams look. Each form reveals, on your own screen, exactly what a scammer would have stolen. Nothing you type is saved or sent anywhere. Built for the FERN cybersecurity bootcamp to teach people how to spot and avoid scams.
 </div>
-<div id="nickBox" style="background:#1e293b;border:1px solid #334155;border-radius:12px;padding:16px;margin-bottom:16px">
-  <label for="nick" style="display:block;font-size:12px;font-weight:700;color:#94a3b8;margin-bottom:8px;text-transform:uppercase;letter-spacing:.3px">Pick a class nickname</label>
-  <input id="nick" placeholder="e.g. Kwame, Row 3, Team B" style="width:100%;border:1px solid #334155;border-radius:8px;padding:12px 14px;font-size:15px;color:#e2e8f0;background:#0f172a;outline:none">
-  <div style="font-size:11px;color:#64748b;margin-top:8px;line-height:1.5">Shows on the class board so you can find your result at the reveal. Optional. Nothing you type into the demo forms is ever saved or sent.</div>
-</div>
 <div class="grid">
   <a class="card" href="mtn.html">
     <div class="card-left">
@@ -95,14 +90,5 @@ a.card{background:#1e293b;border:1px solid #334155;border-radius:12px;padding:16
   FERN Skill Acquisition Hub &nbsp;|&nbsp; UCC Medilab Campus &nbsp;|&nbsp; Phil Gyamerah<br>
   FOR EDUCATIONAL DEMONSTRATION ONLY
 </div>
-<script>
-(function(){
-  var n = document.getElementById('nick');
-  try { n.value = localStorage.getItem('fern_nick') || ''; } catch(e){}
-  n.addEventListener('input', function(){
-    try { localStorage.setItem('fern_nick', n.value.trim()); } catch(e){}
-  });
-})();
-</script>
 </body>
 </html>

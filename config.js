@@ -13,5 +13,9 @@ window.FERN_CONFIG = {
   groupReveal: true,
 
   // How often a waiting device checks whether the trainer has revealed.
-  pollSeconds: 4
+  pollSeconds: 4,
+
+  // Countdown before a student's own data shows. The trainer can still
+  // reveal early from the board.
+  holdSeconds: 60
 };

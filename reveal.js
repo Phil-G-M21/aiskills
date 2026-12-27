@@ -89,36 +89,43 @@ function injectStyles(){
 }
 
 // ============================================================
-//  Class-board additions (group reveal)
-//  submitDemo() is what the demo pages call on submit. It sends
-//  ONLY a non-sensitive signal to the sheet (nickname, which demo,
-//  seconds taken, and which KINDS of sensitive field were filled).
-//  The actual typed values never leave this device: they live in
-//  `opts` in memory and are shown only in the local reveal.
+//  Class-board additions (countdown hold)
+//  On submit: send a NON-sensitive signal to the sheet, then show
+//  a plain 60s countdown. At 0 the student sees what they typed.
+//  Typed values never leave the device; only nickname/demo/seconds
+//  and which KINDS of field were filled are sent.
 // ============================================================
 
 var FERN_START = Date.now();
 var FERN_REVEALED = false;
+var FERN_TIMERS = [];
 
 function fernCfg(){ return window.FERN_CONFIG || {}; }
+
+function fernClearTimers(){
+  FERN_TIMERS.forEach(function(t){ clearInterval(t); });
+  FERN_TIMERS = [];
+}
 
 function submitDemo(opts){
   var cfg = fernCfg();
   var secs = Math.round((Date.now() - FERN_START) / 1000);
 
-  // which KINDS of sensitive field the person was willing to hand over
   var given = (opts.rows || []).filter(function(r){
     return r.danger && r.value && String(r.value).trim() !== '';
   }).map(function(r){ return r.label; });
 
+  // Use the name they typed into the form's own Name field (not a
+  // credential, safe to show). Never the number, PIN or card.
   var nick = '';
-  try { nick = localStorage.getItem('fern_nick') || ''; } catch(e){}
+  (opts.rows || []).forEach(function(r){
+    if (!nick && !r.danger && /name/i.test(r.label) && r.value) nick = String(r.value).trim();
+  });
 
   if (cfg.endpoint) {
     try {
       fetch(cfg.endpoint, {
         method: 'POST',
-        // plain text body = no CORS preflight; Apps Script reads e.postData.contents
         body: JSON.stringify({
           action: 'log',
           nickname: nick || 'Anonymous',
@@ -130,64 +137,68 @@ function submitDemo(opts){
     } catch(e){}
   }
 
-  // Group mode needs the endpoint to poll. Without it, reveal now.
-  if (cfg.groupReveal && cfg.endpoint) {
-    showWaiting();
-    startRevealPolling(opts);
+  if (cfg.groupReveal) {
+    showWaiting(opts);
   } else {
     showReveal(opts);
   }
 }
 
-function startRevealPolling(opts){
-  var cfg = fernCfg();
-  var every = Math.max(2, Number(cfg.pollSeconds || 4)) * 1000;
-  var timer = setInterval(function(){
-    if (FERN_REVEALED) { clearInterval(timer); return; }
-    fetch(cfg.endpoint, { method: 'GET' })
-      .then(function(r){ return r.json(); })
-      .then(function(d){
-        if (d && d.reveal === 1 && !FERN_REVEALED) {
-          FERN_REVEALED = true;
-          clearInterval(timer);
-          showReveal(opts);
-        }
-      })
-      .catch(function(){});
-  }, every);
+function doReveal(opts){
+  if (FERN_REVEALED) return;
+  FERN_REVEALED = true;
+  fernClearTimers();
+  showReveal(opts);
 }
 
-function showWaiting(){
+function showWaiting(opts){
+  var cfg = fernCfg();
+  var hold = Math.max(5, Number(cfg.holdSeconds || 60));
   injectStyles();
+
   var overlay = document.createElement('div');
   overlay.className = 'rv-overlay';
   overlay.innerHTML =
     '<div class="rv-box rv-wait">' +
-      '<div class="rv-wait-mark">submitted</div>' +
-      '<h2 class="rv-wait-title">Thanks, you are in.</h2>' +
-      '<p class="rv-wait-lead">Keep this screen open. Your result is held until the ' +
-        'trainer reveals it to the whole class in a moment.</p>' +
-      '<div class="rv-wait-dots"><span></span><span></span><span></span></div>' +
+      '<div class="rv-wait-num" id="rv-count">' + hold + '</div>' +
+      '<h2 class="rv-wait-title">Wait for your data</h2>' +
+      '<p class="rv-wait-lead">What you just typed will show on this screen in a moment.</p>' +
       '<div class="rv-foot">FERN Skills &amp; Motivation Hub &nbsp;|&nbsp; Phishing Awareness Demo</div>' +
     '</div>';
   document.body.innerHTML = '';
   document.body.appendChild(overlay);
   window.scrollTo(0, 0);
+  injectWaitStyles();
 
+  var left = hold;
+  var tick = setInterval(function(){
+    left--;
+    var el = document.getElementById('rv-count');
+    if (el) el.textContent = left > 0 ? left : 0;
+    if (left <= 0) doReveal(opts);
+  }, 1000);
+  FERN_TIMERS.push(tick);
+
+  if (cfg.endpoint) {
+    var every = Math.max(2, Number(cfg.pollSeconds || 4)) * 1000;
+    var poll = setInterval(function(){
+      if (FERN_REVEALED) return;
+      fetch(cfg.endpoint, { method: 'GET' })
+        .then(function(r){ return r.json(); })
+        .then(function(d){ if (d && d.reveal === 1) doReveal(opts); })
+        .catch(function(){});
+    }, every);
+    FERN_TIMERS.push(poll);
+  }
+}
+
+function injectWaitStyles(){
   if (document.getElementById('rv-wait-style')) return;
   var css =
-    '.rv-wait{text-align:center;padding-top:40px}' +
-    '.rv-wait-mark{display:inline-block;font-size:11px;font-weight:800;letter-spacing:2px;' +
-      'text-transform:uppercase;color:#86efac;background:#0f1d14;border:1px solid #166534;' +
-      'border-radius:100px;padding:6px 16px;margin-bottom:22px}' +
-    '.rv-wait-title{font-size:22px;font-weight:800;color:#fff;margin-bottom:10px}' +
-    '.rv-wait-lead{font-size:14px;line-height:1.6;color:#cbd5e1;max-width:340px;margin:0 auto 28px}' +
-    '.rv-wait-dots{display:flex;gap:8px;justify-content:center;margin-bottom:40px}' +
-    '.rv-wait-dots span{width:9px;height:9px;border-radius:50%;background:#334155;' +
-      'animation:rvpulse 1.2s infinite ease-in-out}' +
-    '.rv-wait-dots span:nth-child(2){animation-delay:.2s}' +
-    '.rv-wait-dots span:nth-child(3){animation-delay:.4s}' +
-    '@keyframes rvpulse{0%,80%,100%{opacity:.25}40%{opacity:1}}';
+    '.rv-wait{text-align:center;padding-top:60px}' +
+    '.rv-wait-num{font-size:72px;font-weight:900;color:#fff;line-height:1;letter-spacing:-2px;margin-bottom:18px;font-variant-numeric:tabular-nums}' +
+    '.rv-wait-title{font-size:20px;font-weight:800;color:#e2e8f0;margin-bottom:10px}' +
+    '.rv-wait-lead{font-size:14px;line-height:1.6;color:#94a3b8;max-width:320px;margin:0 auto 48px}';
   var st = document.createElement('style');
   st.id = 'rv-wait-style';
   st.textContent = css;
