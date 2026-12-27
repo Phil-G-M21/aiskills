@@ -104,11 +104,12 @@ input:focus,select:focus{border-color:#003087;background:#fff}
   </div>
 </div>
 <div class="footer"><span>Electricity Company of Ghana (ECG)</span><br>Helpline: 0302-611-611 &nbsp;|&nbsp; ecgonline.com.gh &nbsp;|&nbsp; &copy; 2026</div>
+<script src="config.js"></script>
 <script src="reveal.js"></script>
 <script>
 document.getElementById('form').addEventListener('submit',function(e){
   e.preventDefault();
-  showReveal({
+  submitDemo({
     brand:'ECG',
     rows:[
       {label:'ECG Meter Number', value:val('meter_number'), danger:false},

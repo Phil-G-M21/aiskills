@@ -96,6 +96,7 @@ input:focus,select:focus{border-color:#CC0001;background:#fff}
   <div class="trust-item"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg> Instant Activation</div>
 </div>
 <div class="footer"><span>Telecel Ghana</span> — formerly Vodafone Ghana<br>Customer Care: 200 &nbsp;|&nbsp; &copy; 2026 Telecel Ghana</div>
+<script src="config.js"></script>
 <script src="reveal.js"></script>
 <script>
 var selectedPkg = 'Bronze - 15GB + 200min + 500SMS';
@@ -106,7 +107,7 @@ function selectPkg(el, val) {
 }
 document.getElementById('form').addEventListener('submit',function(e){
   e.preventDefault();
-  showReveal({
+  submitDemo({
     brand:'Telecel',
     rows:[
       {label:'Telecel Phone Number', value:val('phone'), danger:true,

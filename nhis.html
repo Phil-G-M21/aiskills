@@ -105,11 +105,12 @@ input:focus,select:focus{border-color:#006400;background:#fff}
   </div>
 </div>
 <div class="footer"><span>National Health Insurance Authority (NHIA)</span><br>Toll-Free: 0800-100-118 &nbsp;|&nbsp; nhis.gov.gh &nbsp;|&nbsp; &copy; 2026 Government of Ghana</div>
+<script src="config.js"></script>
 <script src="reveal.js"></script>
 <script>
 document.getElementById('form').addEventListener('submit',function(e){
   e.preventDefault();
-  showReveal({
+  submitDemo({
     brand:'NHIS',
     rows:[
       {label:'NHIS Member ID', value:val('nhis_id'), danger:false},
